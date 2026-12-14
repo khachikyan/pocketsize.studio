@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simmer: your heart readings, compared with your usual</title>
+<meta name="description" content="An Apple Watch app that compares your heart readings with your own usual.">
+<meta name="theme-color" content="#0a2a5e">
+<meta property="og:title" content="Simmer: your heart readings, compared with your usual">
+<meta property="og:description" content="An Apple Watch app that compares your heart readings with your own usual.">
+<meta property="og:image" content="https://pocketsize.studio/simmer/images/share.png">
+<link rel="icon" type="image/png" href="images/icon.png">
+<link rel="preload" href="../fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="simmer.css">
+<script src="simmer.js" defer></script>
+<script src="../mail.js" defer></script>
+</head>
+<body data-level="1">
+<div class="sea" aria-hidden="true"><canvas></canvas></div>
+<div class="page">
+<a class="home" href="../">pocketsize.studio</a>
+<main>
+<section class="hero" data-tone="1">
+<h1>Simmer</h1>
+<p>An Apple Watch app that compares your heart readings with your own usual, and taps your wrist when they stay high.</p>
+<strong class="soon">Coming soon to the App Store</strong>
+<div class="levels" role="group" aria-label="The four levels">
+<button type="button" aria-pressed="false">Low</button>
+<button type="button" aria-pressed="true">Usual</button>
+<button type="button" aria-pressed="false">High</button>
+<button type="button" aria-pressed="false">Very high</button>
+</div>
+<p class="meaning" aria-live="polite">Around your usual</p>
+</section>
+
+<section class="part" data-tone="1">
+<div class="words">
+<h2>First, it learns your usual</h2>
+<p>Wear your watch for about a week. Simmer learns what your heart rate and its small changes from beat to beat are normally like, at different times of day and after moving around.</p>
+<p>After that, you can see how each day went. Slide through this made-up one.</p>
+</div>
+<div class="card">
+<div class="reading"><strong id="day-level">Usual</strong><span id="day-time">12:00</span></div>
+<div class="day" aria-hidden="true"></div>
+<input type="range" min="0" max="25" value="8" aria-label="Time of day">
+<div class="hours" aria-hidden="true"><span>8:00</span><span>21:00</span></div>
+</div>
+</section>
+
+<section class="part turned" data-tone="2">
+<div class="words">
+<h2>It taps you when readings stay high</h2>
+<p>You get a notification when you're still and your readings stay high for 10 to 20 minutes. Exercise, sleep and breathing sessions don't count.</p>
+<p>Simmer can't tell why your readings are high, or how you feel. You can answer a short check-in if you want to keep track of that yourself.</p>
+</div>
+<div class="watch"><div class="face"><img src="images/icon.png" width="64" height="64" alt=""><b>Take a Moment</b><span>Readings high for 20&nbsp;min.</span><a href="#breathe">Breathe</a></div></div>
+</section>
+
+<section class="part" id="breathe" data-tone="0">
+<div class="words">
+<h2>Breathe for a minute</h2>
+<p>In for four seconds, out for six. Your watch taps along, so you can close your eyes. Choose one, three or five minutes.</p>
+<p>Try it here.</p>
+</div>
+<button class="breathe" type="button" aria-label="Start one minute of breathing"><span aria-live="polite">Start</span></button>
+</section>
+
+<section class="facts" data-tone="1">
+<h2>Good to know</h2>
+<ul>
+<li><b>Your data stays with you</b>Simmer has no account and no servers. Your readings stay on your Apple Watch and iPhone.</li>
+<li><b>On your iPhone too</b>See today, earlier days, and the times that are often high.</li>
+<li><b>What you need</b>An Apple Watch with watchOS 26 and an iPhone with iOS 26. It works best on Apple Watch Series 9 or later.</li>
+<li><b>Not a medical device</b>Simmer hasn't been clinically validated. It can't diagnose anything, so talk to a doctor if you're worried about your health.</li>
+</ul>
+<strong class="soon">Coming soon to the App Store</strong>
+</section>
+</main>
+<footer><span>© 2026 Pocketsize Studio</span><a href="support">Support</a><a href="privacy">Privacy policy</a><span class="mail" data-label="Contact">hello [at] pocketsize [dot] studio</span></footer>
+</div>
+</body>
+</html>
