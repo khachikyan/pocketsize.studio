@@ -60,3 +60,20 @@ footer div { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   .home .lead { animation-delay: .25s; }
   @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
 }
+
+/* An app on the home page */
+.card { display: inline-flex; align-items: center; gap: 1rem; margin-top: 2.25rem; padding: .75rem 1.5rem .75rem .75rem; border: 1px solid var(--line); border-radius: 1.25rem; text-decoration: none; line-height: 1.4; color: var(--quiet); }
+.card:hover { border-color: var(--ink); }
+.card img { border-radius: .8rem; }
+.card strong { display: block; font-size: 1.125rem; color: var(--ink); }
+
+/* An app's own page */
+.app { flex: 1; padding-top: 2rem; padding-bottom: 4rem; }
+.app .icon { display: block; border-radius: 1.35rem; }
+.app h1 { margin: 1.25rem 0 0; font-size: clamp(2.9rem, 8vw, 5rem); line-height: .95; letter-spacing: -.035em; }
+.app .lead { margin-top: 1rem; font-size: 1.3rem; line-height: 1.45; }
+.status { display: inline-block; margin: 1.5rem 0 0; padding: .4rem .9rem; border-radius: 2rem; background: var(--ink); color: var(--paper); font-size: .95rem; }
+.shots { display: flex; gap: 1rem; margin: 3rem -1rem 0; padding: 0 1rem 1rem; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 1rem; }
+.shots img { flex: 0 0 auto; width: 14.5rem; height: auto; border: 3px solid var(--ink); border-radius: 1.9rem; scroll-snap-align: start; }
+@media (min-width: 900px) { .shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin: 3.5rem 0 0; padding: 0; overflow: visible; } .shots img { width: 100%; } }
+.app .text { padding: 0; }
