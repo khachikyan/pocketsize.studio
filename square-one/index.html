@@ -3,95 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Square One: learn to play chess</title>
-<meta name="description" content="An iPhone app that teaches chess to people who have never touched a piece.">
-<meta name="theme-color" content="#164b5e">
-<meta property="og:title" content="Square One: learn to play chess">
-<meta property="og:description" content="An iPhone app that teaches chess to people who have never touched a piece.">
-<meta property="og:image" content="https://pocketsize.studio/square-one/images/quest.png">
-<link rel="icon" type="image/png" href="images/icon.png">
-<link rel="preload" href="../fonts/young-serif.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="quest.css">
-<script src="quest.js" defer></script>
-<script src="../mail.js" defer></script>
+<title>Pawn Voyage</title>
+<link rel="canonical" href="https://pocketsize.studio/pawn-voyage/">
+<meta http-equiv="refresh" content="0; url=/pawn-voyage/">
+<link rel="stylesheet" href="../style.css">
 </head>
-<body>
-<div class="page">
-<svg class="route" aria-hidden="true"></svg>
-<a class="home" href="../">pocketsize.studio</a>
-<main>
-<section class="hero">
-<h1>Square One</h1>
-<p>An iPhone app that teaches you chess, even if you've never touched a&nbsp;piece.</p>
-<strong class="soon">Coming soon to the App Store</strong>
-<div class="isle" data-island>
-<img src="images/island-red.png" width="1440" height="960" alt="An island made of chess squares">
-<button class="foe" type="button" aria-label="The black king, looking sly"><img src="images/foe-sly.png" width="300" height="300" alt=""></button>
-<button class="pawn" type="button" aria-label="A small, cheerful white pawn"><img src="images/pawn.png" width="300" height="300" alt=""></button>
-</div>
-</section>
-
-<section class="stop">
-<div class="words">
-<h2>You start by learning how to win</h2>
-<p>Chess is about trapping the other king. In the app, you do it on the first island. Here, you can do it now: tap the rook.</p>
-</div>
-<div class="art" data-island>
-<div class="board" role="group" aria-label="A small chessboard. White can give checkmate in one move.">
-<img class="rook" src="images/rook.png" alt="" style="--x:0;--y:3">
-<img class="king" src="images/king.png" alt="" style="--x:3;--y:2">
-<img class="foe" src="images/foe-sly.png" alt="" style="--x:4;--y:0">
-</div>
-<div class="says"><img src="images/king.png" alt=""><div><b>Your king</b><span id="mate-line" aria-live="polite">Your turn to win. Give checkmate with your rook.</span><br><button class="again" type="button" hidden>Play it again</button></div></div>
-</div>
-</section>
-
-<section class="stop">
-<div class="words">
-<h2>The pieces teach you themselves</h2>
-<p>Each one shows you how it moves, on a board small enough to take in at a glance. Tap one to meet it.</p>
-</div>
-<div class="art" data-island>
-<div class="pieces">
-<button type="button" aria-label="King" aria-pressed="false" data-line="I take one small step at a time, in any direction."><img src="images/king.png" width="300" height="300" alt=""></button>
-<button type="button" aria-label="Queen" aria-pressed="true" data-line="I do both: straight lines and diagonals."><img src="images/queen.png" width="300" height="300" alt=""></button>
-<button type="button" aria-label="Rook" aria-pressed="false" data-line="I move in straight lines, as far as I like."><img src="images/rook.png" width="300" height="300" alt=""></button>
-<button type="button" aria-label="Bishop" aria-pressed="false" data-line="I move diagonally, as far as I like."><img src="images/bishop.png" width="300" height="300" alt=""></button>
-<button type="button" aria-label="Knight" aria-pressed="false" data-line="I move in an L: two squares straight, then one to the side."><img src="images/knight.png" width="300" height="300" alt=""></button>
-<button type="button" aria-label="Pawn" aria-pressed="false" data-line="I walk straight ahead, one step at a time. On my very first move, I may take two."><img src="images/pawn.png" width="300" height="300" alt=""></button>
-</div>
-<div class="says"><img id="piece-face" src="images/queen.png" alt=""><div aria-live="polite"><b id="piece-name">Your queen</b><span id="piece-line">I do both: straight lines and diagonals.</span></div></div>
-</div>
-</section>
-
-<section class="stop">
-<div class="words">
-<h2>Two join you on every island</h2>
-<p>There are eight islands, with 26 short lessons along the way. When you finish an island, two pieces take their places on your side of the board.</p>
-</div>
-<div class="art" data-island>
-<div class="party" role="img" aria-label="Your side of the board with all sixteen pieces"><span><img src="images/pawn.png" alt="" style="--island:3"></span><span class=dark><img src="images/pawn.png" alt="" style="--island:3"></span><span><img src="images/pawn.png" alt="" style="--island:4"></span><span class=dark><img src="images/pawn.png" alt="" style="--island:4"></span><span><img src="images/pawn.png" alt="" style="--island:6"></span><span class=dark><img src="images/pawn.png" alt="" style="--island:6"></span><span><img src="images/pawn.png" alt="" style="--island:7"></span><span class=dark><img src="images/pawn.png" alt="" style="--island:7"></span><span class=dark><img src="images/rook.png" alt="" style="--island:1"></span><span><img src="images/knight.png" alt="" style="--island:5"></span><span class=dark><img src="images/bishop.png" alt="" style="--island:2"></span><span><img src="images/queen.png" alt="" style="--island:0"></span><span class=dark><img src="images/king.png" alt="" style="--island:0"></span><span><img src="images/bishop.png" alt="" style="--island:2"></span><span class=dark><img src="images/knight.png" alt="" style="--island:5"></span><span><img src="images/rook.png" alt="" style="--island:1"></span></div>
-</div>
-</section>
-
-<section class="stop">
-<div class="words">
-<h2>In a game, they look out for you</h2>
-<p>Play the computer at three levels. Your pieces can warn you about a bad move, and you can take it back. Turn the help off when you don't need it.</p>
-<p>Between games, there are more than 2,000 puzzles from real games to solve.</p>
-</div>
-<div class="art" data-island><img src="images/warning.png" width="1200" height="900" alt="A worried white queen says: That knight can capture me!"></div>
-</section>
-
-<section class="shore">
-<div class="art" data-island><img src="images/friend.png" width="1200" height="900" alt="A white king and a black king smiling at each other across an island"></div>
-<h2>Then you play a friend</h2>
-<p>The last lessons are about a real board: how to set it up, the rare rules, and what to expect from the person across from you.</p>
-<strong class="soon">Coming soon to the App Store</strong>
-<p>Works offline. No account, no ads, nothing to buy.</p>
-</section>
-</main>
-<footer><span>© 2026 Pocketsize Studio</span><a href="support">Support</a><a href="privacy">Privacy policy</a><span class="mail" data-label="Contact">hello [at] pocketsize [dot] studio</span></footer>
-</div>
-</body>
+<body><main class="text"><p>This page has moved: <a href="/pawn-voyage/">Pawn Voyage</a></p></main></body>
 </html>
