@@ -1,0 +1,117 @@
+/* Square One's page. It looks like the app: a sea, islands of chessboard, gold, thick ink lines. */
+@font-face { font-family: "Young Serif"; font-display: swap; src: url(../fonts/young-serif.woff2) format("woff2"); }
+@font-face { font-family: "Rubik"; font-weight: 400 800; font-display: swap; src: url(../fonts/rubik.woff2) format("woff2"); }
+
+:root {
+  --ocean: #164b5e; --shallows: #2c6e83; --ink: #0e2c3a; --cream: #fff4d6; --foam: #cfe3e8; --gold: #f2b632;
+  --light: #f4e4b8; --dark: #5e9a6a; --you: #1e6fd9; --them: #d64545;
+  --hop: cubic-bezier(.3, 1.6, .5, 1);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--ocean); }
+body {
+  margin: 0; overflow-x: clip; color: var(--cream);
+  font: 1.125rem/1.6 Rubik, ui-rounded, system-ui, sans-serif; -webkit-font-smoothing: antialiased;
+  background: var(--ocean);
+}
+a { color: inherit; text-underline-offset: .2em; }
+img { display: block; }
+button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 8px; }
+h1, h2 { margin: 0; font-family: "Young Serif", ui-serif, Georgia, serif; font-weight: 400; letter-spacing: -.015em; text-wrap: balance; }
+h2 { font-size: clamp(2.1rem, 4.6vw, 3.4rem); line-height: 1.08; }
+p { margin: 0; text-wrap: pretty; }
+
+.page { position: relative; max-width: 72rem; margin: 0 auto; padding: 0 1.25rem; }
+.home { position: relative; z-index: 2; display: inline-flex; align-items: center; min-height: 44px; margin-top: 1rem; font-weight: 600; text-decoration: none; color: var(--foam); }
+.home:hover { color: var(--cream); }
+
+/* The first island */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; padding-top: clamp(0rem, 2vh, 2rem); text-align: center; }
+.hero h1 { font-size: clamp(2.8rem, min(15vw, 19vh), 9rem); line-height: .95; letter-spacing: -.035em; }
+.hero p { max-width: 31rem; margin-top: 1.25rem; font-size: clamp(1.2rem, 2.4vw, 1.45rem); line-height: 1.45; color: var(--foam); }
+.soon { display: inline-block; margin-top: 1.6rem; padding: .7rem 1.1rem; white-space: nowrap; border: 3px solid var(--ink); border-radius: 1rem; background: var(--gold); box-shadow: 0 5px 0 var(--ink); color: var(--ink); font-size: min(1.125rem, 4.7vw); font-weight: 800; line-height: 1.3; }
+.isle { position: relative; width: min(44rem, 100%, 72vh); min-width: min(100%, 20rem); aspect-ratio: 480 / 320; margin-top: -1rem; }
+.isle > img { width: 100%; height: auto; }
+.isle button { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; }
+.isle button img { width: 100%; height: auto; }
+/* Where they stand, worked out like in the app: their feet in the middle of a tile. */
+.isle .foe { left: 29.2%; top: 13.8%; width: 16.6%; }
+.isle .pawn { left: 49.9%; top: 34.7%; width: 21%; }
+
+/* The islands after it */
+.stop { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; margin-top: 10rem; }
+.stop .words { display: grid; gap: 1rem; align-content: center; width: 100%; max-width: 30rem; margin: 0 auto; }
+.stop .words p { color: var(--foam); }
+.art { position: relative; width: 100%; max-width: 30rem; margin: 0 auto; }
+.art > img { width: 100%; height: auto; }
+@media (min-width: 860px) {
+  .stop { grid-template-columns: 1fr 1fr; align-items: center; gap: 5rem; margin-top: 13rem; }
+  .stop .words { margin: 0; }
+  .stop:nth-of-type(odd) .words { order: 2; }
+}
+
+/* The route, and the pawn that sails it */
+.route { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.route path { fill: none; stroke: var(--gold); stroke-width: 5; stroke-linecap: round; stroke-dasharray: .1 16; }
+.route .ahead { opacity: .35; }
+.route .wave { stroke: var(--shallows); stroke-width: 3; stroke-dasharray: none; }
+.page > :not(.route) { position: relative; z-index: 1; }
+
+/* What a piece says, in the app's dialogue box */
+.says { display: grid; grid-template-columns: auto 1fr; gap: .9rem; min-height: 7.6rem; padding: 1rem; border: 3px solid var(--gold); border-radius: 1.1rem; background: var(--ink); box-shadow: inset 0 0 0 4px var(--ink), inset 0 0 0 5.5px rgb(242 182 50 / .45); text-align: left; line-height: 1.45; }
+.says > img { width: 4.6rem; height: 4.6rem; padding: .2rem; border: 3px solid var(--gold); border-radius: .75rem; background: var(--light); }
+.says b { display: block; color: var(--gold); font-weight: 700; }
+
+/* One real checkmate */
+.board { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); aspect-ratio: 1; margin-bottom: 1.5rem; overflow: hidden; border: 5px solid var(--ink); border-radius: 1rem; background: var(--ink); box-shadow: 0 9px 0 var(--ink); }
+.board button { position: relative; padding: 0; border: 0; border-radius: 0; background: var(--light); cursor: pointer; }
+.board button.dark { background: var(--dark); }
+.board button:disabled { cursor: default; }
+.board button:focus-visible { outline-offset: -5px; z-index: 1; }
+.board button.picked { background: #5f97dc; }
+.board button.from { background: #f3c65f; }
+.board button.to { background: #dda62b; }
+.board button.go::after { content: ""; position: absolute; inset: 35%; border: 3px solid var(--light); border-radius: 50%; background: var(--you); }
+.board button.go:hover::after { inset: 29%; }
+.board img { position: absolute; left: calc(var(--x) * 20%); top: calc(var(--y) * 20%); width: 20%; pointer-events: none; transition: left .38s cubic-bezier(.3, .8, .3, 1), top .38s cubic-bezier(.3, .8, .3, 1); }
+.board.won .foe { border-radius: 50%; box-shadow: inset 0 0 0 5px var(--you); }
+.again { min-height: 44px; margin-top: .25rem; padding: 0; border: 0; background: none; color: var(--gold); font-weight: 700; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.again[hidden] { display: none; }
+.star { position: absolute; z-index: 3; left: 50%; top: 40%; width: 1.6rem; pointer-events: none; }
+
+/* The six kinds of piece */
+.pieces { display: grid; grid-template-columns: repeat(3, 1fr); margin-bottom: 1.5rem; overflow: hidden; border: 5px solid var(--ink); border-radius: 1rem; background: var(--ink); box-shadow: 0 9px 0 var(--ink); }
+.pieces button { padding: 9%; border: 0; border-radius: 0; background: var(--light); cursor: pointer; transition: background .2s; }
+.pieces button:nth-child(even) { background: var(--dark); }
+.pieces button[aria-pressed="true"] { background: var(--gold); }
+.pieces button:focus-visible { outline-offset: -5px; }
+.pieces img { width: 100%; height: auto; transition: transform .25s var(--hop); }
+.pieces button:hover img { transform: translateY(-5%); }
+
+/* Your side of the board */
+.party { display: grid; grid-template-columns: repeat(8, 1fr); overflow: hidden; border: 5px solid var(--ink); border-radius: 1rem; background: var(--ink); box-shadow: 0 9px 0 var(--ink); }
+.party span { aspect-ratio: 1; padding: 5%; background: var(--light); }
+.party .dark { background: var(--dark); }
+.party img { width: 100%; height: auto; }
+.js .party img { opacity: .2; }
+.js .party.here img { opacity: 1; animation: land .5s var(--hop) backwards; animation-delay: calc(var(--island) * .32s); }
+@keyframes land { 0% { opacity: .2; } 1% { opacity: .2; transform: translateY(-45%) scale(.8); } }
+
+/* The far shore */
+.shore { display: grid; justify-items: center; gap: 1.2rem; margin-top: 10rem; padding-bottom: 5rem; text-align: center; }
+.shore .art { max-width: 34rem; }
+.shore p { max-width: 34rem; color: var(--foam); }
+footer { display: flex; flex-wrap: wrap; gap: .25rem 1.75rem; padding: 1.25rem 0 2.5rem; border-top: 3px solid var(--shallows); color: var(--foam); font-size: 1rem; }
+footer > * { display: inline-flex; align-items: center; min-height: 44px; }
+footer span:first-child { margin-right: auto; }
+
+.hop { animation: hop .5s ease; }
+@keyframes hop { 0%, 100% { transform: none; } 20% { transform: scale(1.08, .9); } 50% { transform: translateY(-20%) scale(.96, 1.05); } 80% { transform: scale(1.05, .95); } }
+@media (prefers-reduced-motion: no-preference) {
+  .isle { animation: float 7s ease-in-out infinite; }
+  @keyframes float { 50% { transform: translateY(10px); } }
+  .board:not(.touched) .rook { animation: nudge 2.6s ease-in-out infinite; }
+  @keyframes nudge { 0%, 70%, 100% { transform: none; } 80% { transform: translateY(-9%); } 90% { transform: none; } 95% { transform: translateY(-4%); } }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

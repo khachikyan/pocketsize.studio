@@ -66,23 +66,3 @@ footer div { display: flex; flex-wrap: wrap; justify-content: space-between; gap
 .card:hover { border-color: var(--ink); }
 .card img { border-radius: .8rem; }
 .card strong { display: block; font-size: 1.125rem; color: var(--ink); }
-
-/* An app's own page */
-.app { flex: 1; padding-top: 1.5rem; padding-bottom: 4rem; }
-.app img { display: block; max-width: 100%; height: auto; }
-.intro { display: grid; gap: 2.5rem; }
-.intro > img, .ideas img { border-radius: 1.5rem; }
-.app .icon { border-radius: 1.15rem; }
-.app h1 { margin: 1.25rem 0 0; font-size: clamp(2.9rem, 8vw, 5rem); line-height: .95; letter-spacing: -.035em; }
-.app .lead { margin-top: 1rem; font-size: 1.3rem; line-height: 1.45; }
-.status { display: inline-block; margin: 1.5rem 0 0; padding: .4rem .9rem; border-radius: 2rem; background: var(--ink); color: var(--paper); font-size: .95rem; }
-.about { max-width: 46rem; margin: 4rem 0; font-size: clamp(1.3rem, 2.6vw, 1.75rem); line-height: 1.4; letter-spacing: -.01em; }
-.ideas { display: grid; gap: 3rem 2rem; margin-bottom: 4.5rem; }
-.ideas h2 { margin: 1.25rem 0 .35rem; font-size: 1.4rem; line-height: 1.2; letter-spacing: -.015em; }
-.ideas p { margin: 0; color: var(--quiet); }
-@media (min-width: 800px) {
-  .intro { grid-template-columns: 1fr 1.15fr; align-items: center; gap: 3.5rem; }
-  .ideas { grid-template-columns: repeat(3, 1fr); }
-}
-.app .text { padding: 0; }
-.app .text h2 { margin-top: 0; }
