@@ -30,7 +30,8 @@ p { margin: 0; text-wrap: pretty; }
 .hero { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; min-height: calc(100svh - 5rem); padding: 5rem 0 3rem; }
 .hero h1 { margin-left: -.04em; font-size: clamp(4.6rem, 22vw, 15rem); line-height: .84; }
 .hero > p { max-width: 34rem; margin-top: 1.6rem; font-size: clamp(1.25rem, 2.4vw, 1.6rem); line-height: 1.4; }
-.soon { margin-top: 1.5rem; padding: .7rem 1.2rem; border-radius: 2rem; background: #fff; color: #0d2340; font-size: 1.05rem; font-weight: 800; line-height: 1.3; }
+.get { display: inline-block; margin-top: 1.5rem; padding: .7rem 1.2rem; border-radius: 2rem; background: #fff; color: #0d2340; font-size: 1.05rem; font-weight: 800; line-height: 1.3; text-decoration: none; }
+.get:hover { background: #dcecff; }
 .levels { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; width: 100%; margin-top: clamp(2.5rem, 7vh, 4.5rem); }
 .levels button { display: grid; align-content: start; min-height: 44px; line-height: 1.25; padding: 0; border: 0; background: none; font-weight: 700; text-align: left; cursor: pointer; }
 .levels button::before { content: ""; display: block; height: 10px; margin-bottom: .6rem; border-radius: 5px; background: rgb(255 255 255 / .35); transition: background .3s; }
@@ -80,7 +81,7 @@ p { margin: 0; text-wrap: pretty; }
 .facts li { padding-top: 1rem; border-top: 3px solid rgb(255 255 255 / .35); }
 .facts b { display: block; font-size: 1.3rem; font-weight: 800; }
 @media (min-width: 760px) { .facts ul { grid-template-columns: 1fr 1fr; } }
-.facts .soon { display: inline-block; margin-top: 3rem; }
+.facts .get { margin-top: 3rem; }
 footer { display: flex; flex-wrap: wrap; gap: .25rem 1.75rem; padding: 1.25rem 0 2.5rem; border-top: 3px solid rgb(255 255 255 / .25); font-size: 1rem; }
 footer > * { display: inline-flex; align-items: center; min-height: 44px; }
 footer span:first-child { margin-right: auto; }
