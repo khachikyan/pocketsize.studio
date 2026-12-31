@@ -1,0 +1,127 @@
+/* The page of Բառ. It is a paperback, like the app: a red cover, paper inside, a red back. */
+@font-face { font-family: "Literata"; font-weight: 200 900; font-display: swap; src: url(../fonts/literata.woff2) format("woff2"); }
+@font-face { font-family: "Noto Serif Armenian"; font-weight: 100 900; font-display: swap; src: url(../fonts/noto-serif-armenian.woff2) format("woff2"); }
+@font-face { font-family: "Bar"; font-display: swap; src: url(bar.woff2) format("woff2"); }
+
+:root { --paper: #f0ece2; --leaf: #fbf9f3; --button: #e3ddcf; --ink: #26231e; --quiet: #665f53; --line: #a69f90; --red: #9e1f2d; --cream: #f7f2e6; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--red); }
+body { margin: 0; overflow-x: clip; background: var(--paper); color: var(--ink); font: 400 1.125rem/1.6 "Literata", "Noto Serif Armenian", Georgia, serif; -webkit-font-smoothing: antialiased; }
+[lang="hy"] { font-family: "Noto Serif Armenian", "Literata", serif; }
+[lang="hy"] [lang="en"] { font-family: "Literata", Georgia, serif; }
+a { color: inherit; text-underline-offset: .2em; }
+button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; cursor: pointer; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: .5rem; }
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+h2 { font-weight: 600; font-size: clamp(2.1rem, 4.4vw, 3.4rem); line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
+p { text-wrap: pretty; }
+.page { width: 100%; max-width: 72rem; margin: 0 auto; padding: 0 1.5rem; }
+.words { display: grid; gap: 1.1rem; align-content: start; justify-items: start; }
+.words p { max-width: 33rem; color: var(--quiet); }
+
+/* The cover, with the fold beside its spine */
+.cover { position: relative; overflow: hidden; background: var(--red); color: var(--cream); }
+.cover::before { content: ""; position: absolute; z-index: 1; left: .7rem; top: 0; bottom: 0; width: 2px; background: rgb(0 0 0 / .2); box-shadow: 1px 0 rgb(255 255 255 / .1); pointer-events: none; }
+.home { display: inline-flex; align-items: center; min-height: 44px; margin-top: 1rem; text-decoration: none; }
+.home:hover { text-decoration: underline; }
+.hero { display: grid; gap: 3rem; padding-top: 1.5rem; }
+.hero h1 { margin-left: -.095em; font-weight: 400; font-size: clamp(8rem, 44vw, 11rem); line-height: 1.15; letter-spacing: -.02em; }
+.piece { position: relative; display: inline-block; }
+.piece::after { content: ""; position: absolute; left: .095em; right: -.02em; bottom: -.02em; height: .085em; border: 1.5px solid rgb(247 242 230 / .6); border-top: 0; }
+.say { margin-top: 1.4rem; font-size: 1.3rem; line-height: 1.4; }
+.lead { max-width: 31rem; margin-top: 1.6rem; font-size: clamp(1.2rem, 1.7vw, 1.4rem); line-height: 1.5; }
+.soon { display: inline-block; margin-top: 2rem; padding: .8rem 1.3rem; border-radius: 2rem; background: var(--cream); color: var(--ink); font-size: 1.0625rem; font-weight: 600; line-height: 1.3; }
+
+/* An iPhone's Lock Screen. Sizes are in points of a screen 393 wide. */
+.phone { --pt: calc(min(21rem, 86vw) / 393); justify-self: center; align-self: end; height: calc(640 * var(--pt)); padding: calc(11 * var(--pt)) calc(11 * var(--pt)) 0; border-radius: calc(66 * var(--pt)) calc(66 * var(--pt)) 0 0; background: #16130f; box-shadow: 0 0 0 1.5px #5a534a, 0 1.5rem 4rem rgb(40 0 6 / .45); }
+.screen { position: relative; width: calc(393 * var(--pt)); height: 100%; overflow: hidden; border-radius: calc(55 * var(--pt)) calc(55 * var(--pt)) 0 0; color: #fff; background: #12263a url(images/sea.jpg) 50% 0 / 100% auto no-repeat; font-family: -apple-system, system-ui, "Helvetica Neue", Arial, sans-serif; text-align: center; }
+.screen::before { content: ""; position: absolute; left: 50%; top: calc(11 * var(--pt)); width: calc(124 * var(--pt)); height: calc(36 * var(--pt)); margin-left: calc(-62 * var(--pt)); border-radius: 3rem; background: #000; }
+.date { position: relative; margin-top: calc(74 * var(--pt)); font-size: calc(21 * var(--pt)); font-weight: 600; line-height: 1.3; }
+.clock { position: relative; font-size: calc(104 * var(--pt)); font-weight: 600; line-height: 1.05; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.widget { position: absolute; left: calc(26 * var(--pt)); top: calc(222 * var(--pt)); width: calc(172 * var(--pt)); min-height: calc(76 * var(--pt)); padding: 0; border: 0; background: none; color: #fff; text-align: left; white-space: nowrap; }
+.widget span { display: block; }
+.widget .w { font: calc(var(--fit, 32) * var(--pt)) / 1.35 "Bar", serif; }
+.widget .m { font-size: calc(17 * var(--pt)); font-weight: 500; line-height: 1.25; opacity: .85; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 3.25rem; padding: 0 1.5rem; border: 0; border-radius: 2rem; background: var(--button); font-weight: 600; font-size: 1.0625rem; }
+.btn:hover { background: #d9d2c1; }
+.btn.dark { background: var(--ink); color: var(--paper); }
+.btn.dark:hover { background: #403b33; }
+.btn svg { width: 1.35rem; height: 1.35rem; margin-left: -.2rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+/* A word and what it is made of */
+.roots { padding-top: 6rem; padding-bottom: 6rem; }
+.taken { margin-top: 3.5rem; padding-bottom: 2.75rem; }
+.big { font-size: clamp(3rem, 13.5vw, 10.6rem); line-height: 1.2; letter-spacing: -.01em; white-space: nowrap; }
+.part { position: relative; }
+.part::before { content: ""; position: absolute; left: .04em; right: .04em; top: 1.3em; height: .13em; border: 1.5px solid var(--line); border-top: 0; }
+.part::after { content: ""; position: absolute; left: .04em; top: 1.3em; height: calc(.13em + 1.75rem); border-left: 1.5px solid var(--line); }
+.root { position: absolute; left: .04em; top: calc(1.43em + 2.1rem); display: block; letter-spacing: 0; line-height: 1.4; }
+.root b { display: block; font-weight: 400; font-size: clamp(1.4rem, 2.6vw, 2.1rem); line-height: 1.4; }
+.root i { display: block; font-style: normal; font-size: 1.0625rem; line-height: 1.4; color: var(--quiet); }
+.mean { margin-top: clamp(9.5rem, 15vw, 12.5rem); line-height: 1.2; }
+.mean strong { font-weight: 500; font-size: clamp(1.9rem, 3.4vw, 2.6rem); letter-spacing: -.01em; }
+.mean small { margin-left: .35rem; font-size: 1.0625rem; color: var(--quiet); }
+.does { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+/* A page to read */
+.read { display: grid; gap: 3rem; padding-top: 3rem; padding-bottom: 6rem; }
+.read .btn { margin-top: .6rem; }
+.leaf { position: relative; padding: 2.2rem 1.4rem 0; border-radius: 3px 8px 8px 3px; background: var(--leaf); box-shadow: 0 1px 2px rgb(38 35 30 / .16), 0 1.5rem 3rem -1.5rem rgb(38 35 30 / .35); }
+.leaf .by { font-size: 1rem; color: var(--quiet); }
+.leaf h3 { margin: .3rem 0 1.6rem; font-weight: 500; font-size: 2rem; line-height: 1.35; }
+.poem { font-size: clamp(1rem, 4.5vw, 1.4rem); line-height: 1.85; }
+.poem p + p { margin-top: 1.4rem; }
+.poem i { font-style: normal; transition: color .18s; }
+.poem button { position: relative; padding: 0; border: 0; background: none; font: inherit; line-height: inherit; transition: color .18s; }
+.poem button::after { content: ""; position: absolute; left: 0; right: 0; bottom: .22em; height: 5px; border: 1.5px solid transparent; border-top: 0; }
+.poem button:hover::after { border-color: var(--line); }
+.poem button[aria-pressed="true"]::after { border-color: var(--ink); }
+.poem.heard { color: var(--line); }
+.poem.heard .now { color: var(--ink); }
+.gloss { display: flex; flex-wrap: wrap; align-items: center; align-content: center; column-gap: .8rem; min-height: 6rem; margin: 1.6rem -1.4rem 0; padding: .8rem 1.4rem; border-top: 1px solid var(--button); color: var(--quiet); }
+.gloss b { font-weight: 400; font-size: 1.6rem; line-height: 1.4; color: var(--ink); }
+.pause, .on .play { display: none; }
+.on .pause { display: inline; }
+.play { fill: currentColor; }
+
+/* The shelf */
+.shelf { padding-top: 3rem; padding-bottom: 7rem; }
+.covers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem .8rem; margin-top: 3rem; }
+.covers li { position: relative; container-type: inline-size; border-radius: 2px 4px 4px 2px; overflow: hidden; background: var(--c); color: var(--cream); box-shadow: 0 1px 2px rgb(38 35 30 / .25), 0 .5rem 1rem -.4rem rgb(38 35 30 / .4); }
+.covers li::after { content: ""; position: absolute; left: 5px; top: 0; bottom: 0; width: 1px; background: rgb(0 0 0 / .18); }
+.covers span { display: block; position: relative; overflow: hidden; isolation: isolate; background: #f4efe2; }
+.covers span::after { content: ""; position: absolute; inset: 0; background: var(--c); mix-blend-mode: screen; }
+.covers img { display: block; width: 100%; height: auto; aspect-ratio: 106 / 114; object-fit: cover; object-position: 50% 20%; mix-blend-mode: multiply; }
+.covers b { display: block; padding-left: 9%; font-weight: 500; font-size: 11.6cqw; line-height: 2.9; white-space: nowrap; }
+
+/* The back cover */
+.facts { padding: 5.5rem 0 4.5rem; }
+.facts ul { display: grid; gap: 2.2rem 4rem; margin-top: 2.8rem; }
+.facts li b { display: block; font-size: 1.3rem; font-weight: 600; line-height: 1.4; }
+.facts .soon { margin-top: 3.5rem; }
+footer { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.75rem; padding: 1rem 0 2rem; font-size: 1rem; }
+footer span:first-child { flex: 1 0 14rem; }
+footer a { display: inline-flex; align-items: center; min-height: 44px; }
+
+@media (min-width: 640px) {
+  .leaf { padding: 3rem 3.2rem 0; }
+  .gloss { margin: 2rem -3.2rem 0; padding: .8rem 3.2rem; }
+  .covers { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1.8rem 1.1rem; }
+  .facts ul { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 900px) {
+  .page { padding: 0 2.5rem; }
+  .hero { grid-template-columns: 1.15fr .85fr; gap: 3rem; min-height: min(46rem, calc(100svh - 4rem)); padding-top: 0; }
+  .title { align-self: center; padding: 1rem 0 4rem; }
+  .hero h1 { font-size: clamp(11rem, 20vw, 17rem); line-height: 1.1; }
+  .phone { --pt: calc(25rem / 393); height: calc(655 * var(--pt)); }
+  .roots, .read, .shelf { padding-top: 8rem; padding-bottom: 4rem; }
+  .shelf { padding-bottom: 9rem; }
+  .read { grid-template-columns: 1fr 1.05fr; gap: 5rem; align-items: center; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .come { animation: come .45s cubic-bezier(.2, .7, .2, 1); }
+  @keyframes come { from { opacity: 0; transform: translateY(6px); } }
+}
