@@ -96,9 +96,17 @@ document.querySelectorAll(".poem p:not(.num)").forEach((stanza, number) => {
   }
 });
 function look(button, word, means) {
+  const open = button.getAttribute("aria-pressed") === "true";
   $(".poem [aria-pressed=true]")?.setAttribute("aria-pressed", "false");
+  if (open) {
+    $(".gloss").replaceChildren();
+    return;
+  }
   button.setAttribute("aria-pressed", "true");
   $(".gloss").replaceChildren(make("b", word, "hy"), make("span", means));
+  // The meaning takes its room from the text: a word far down comes up above it.
+  const hidden = button.offsetTop + button.offsetHeight + 72 - box.scrollTop - box.clientHeight;
+  if (hidden > 0) box.scrollBy({ top: hidden, behavior: calm.matches ? "auto" : "smooth" });
 }
 
 // Listen: the words turn dark as they are heard.
