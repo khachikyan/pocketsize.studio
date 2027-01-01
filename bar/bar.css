@@ -31,7 +31,7 @@ p { text-wrap: pretty; }
 .piece::after { content: ""; position: absolute; left: .095em; right: -.02em; bottom: -.02em; height: .085em; border: 1.5px solid rgb(247 242 230 / .6); border-top: 0; }
 .say { margin-top: 1.4rem; font-size: 1.3rem; line-height: 1.4; }
 .lead { max-width: 31rem; margin-top: 1.6rem; font-size: clamp(1.2rem, 1.7vw, 1.4rem); line-height: 1.5; }
-.soon { display: inline-block; margin-top: 2rem; padding: .8rem 1.3rem; border-radius: 2rem; background: var(--cream); color: var(--ink); font-size: 1.0625rem; font-weight: 600; line-height: 1.3; }
+.soon { display: block; margin-top: 2rem; font-size: 1.1875rem; font-weight: 600; line-height: 1.3; }
 
 /* An iPhone's Lock Screen. Sizes are in points of a screen 393 wide. */
 .phone { --pt: calc(min(21rem, 86vw) / 393); justify-self: center; align-self: end; height: calc(640 * var(--pt)); padding: calc(11 * var(--pt)) calc(11 * var(--pt)) 0; border-radius: calc(66 * var(--pt)) calc(66 * var(--pt)) 0 0; background: #16130f; box-shadow: 0 0 0 1.5px #5a534a, 0 1.5rem 4rem rgb(40 0 6 / .45); }
