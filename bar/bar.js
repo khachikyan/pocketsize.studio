@@ -55,9 +55,12 @@ $("#say").addEventListener("click", () => play(words[shown].sound));
 // The poem: for each word, the one it is a form of, what that means, and from when to when it is heard, in
 // hundredths of a second.
 const poem = [
-  "ծիծաղախիտ|full of laughter|26|85 Վան|a lake, and the city beside it|87|122 ծով|sea|129|177 փոքրիկ|little, tiny|181|224 գյուղ|village|232|272 առափնյա|on the shore|276|327 ծով|sea|391|418 է|is|422|427 մտնել|to enter|430|470 գաղտագողի|stealthily|478|557 ամեն|every, all|565|604 գիշեր|night|612|652 մի|a, one|656|667 տղա|boy|675|699",
-  "ծով|sea|757|783 է|is|787|792 մտնել|to enter|795|832 առանց|without|836|868 նավակ|boat|876|933 բազուկ|arm|957|1021 առնացի|manly|1025|1076 ջուր|water|1084|1108 ճողփել|to splash through|1115|1179 լող|swimming|1210|1230 է|is|1234|1242 տալ|to give|1246|1274 դեպի|toward|1278|1302 կղզի|island, isle|1306|1346 դիմացի|opposite, facing|1354|1402",
-  "խավար|darkness, dark|1454|1482 կղզի|island, isle|1490|1546 պարզ|not clouded, clear|1554|1582 ու|and|1586|1594 պայծառ|bright, radiant|1602|1682 մի|a, one|1690|1698 լույս|light|1702|1722 կանչել|to call|1730|1770 է|is|1774|1778 նա|he, she|1786|1826 մի|a, one|1850|1858 վառ|lighted, burning|1874|1898 փարոս|lighthouse|1906|1946 նրա|his, her, its|1950|1970 համար|for|1977|2022 մոլորվել|to lose one’s way|2041|2093 իր|his, her, its|2097|2113 ճամփա|road, way|2117|2189",
+  "ժամանակ|time|7|71 կատու|cat|79|119 ճոն|furrier, hatter|127|143 եմ|to be|151|173 շուն|dog|199|227 էլ|also, any more|231|239 գլուխ|head|247|279 գդակ|hat|287|319 ունենալ|to have|327|372",
+  "միայն|only|399|447 գիտեմ|I know|463|495 ոչ|no, not|511|533 որդիանց|son (of sons)|544|600 որդի|son|608|640 ճանկել|to grab, claw|680|720 եմ|to be|724|736 մի|a, one|740|752 գառ|lamb|756|792 մորթի|fur, skin|796|856",
+  "գալ|to come|889|925 մի|a, one|929|945 օր|day|953|966 ձմեռ|winter|977|1029 մուտ|entry, beginning|1033|1079 կատու|cat|1105|1145 կուշտ|side, flank|1149|1184 տանել|to carry, take|1192|1223 մորթի|fur, skin|1227|1302",
+  "բար|good|1310|1331 աջողում|success|1335|1389 ուստա|master craftsman|1400|1440 Փիսո|the cat’s name|1448|1481 գլուխ|head|1522|1566 մրսել|to be cold|1570|1617 ի|for, an old word|1626|1634 սեր|love|1642|1662 աստված|God|1666|1706",
+  "առնել|to take, get|1753|1766 այս|this|1770|1785 մորթի|fur, skin|1794|1830 և|and|1834|1839 ինձ|me, to me|1842|1858 համար|for|1862|1889 մի|a, one|1894|1906 գդակ|hat|1913|1945 կարել|to sew|1953|1970 գլուխ|head|1977|2017 հարմար|fitting, suitable|2021|2098",
+  "վարձ|fee, payment|2106|2150 համար|for|2154|2178 միամիտ|at ease, not worried|2186|2230 մնալ|to stay, remain|2234|2260 համա|but, however|2290|2354 շատ|very, much|2362|2382 ուշանալ|to be late|2386|2473",
 ].map((line) => line.match(/\S+?\|.+?\|\d+\|\d+/g).map((entry) => entry.split("|")));
 
 const heard = [];
@@ -66,7 +69,7 @@ document.querySelectorAll(".poem p").forEach((stanza, number) => {
   for (const node of [...stanza.childNodes]) {
     if (node.nodeType !== Node.TEXT_NODE) continue;
     let from;
-    node.replaceWith(...node.data.trim().split(/([ա-և]+|\s+)/i).filter(Boolean).map((text) => {
+    node.replaceWith(...node.data.trim().split(/([ա-և]+(?:[՛-][ա-և]+)*|\s+)/i).filter(Boolean).map((text) => {
       if (!text.trim()) return " ";
       if (!/[ա-և]/i.test(text)) {
         const sign = make("i", text);
@@ -109,7 +112,7 @@ function follow() {
 }
 listen.addEventListener("click", () => {
   if (poemPlays) return stopReading();
-  player.src = "sounds/akhtamar.mp3";
+  player.src = "sounds/shun.mp3";
   player.currentTime = place;
   poemPlays = true;
   listen.classList.add("on");
